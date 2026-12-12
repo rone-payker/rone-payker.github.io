@@ -163,11 +163,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .header .sitename {
-  font-size: 39px;
+  font-size: 30px;
   margin: 0;
   font-weight: 800;
   color: var(--heading-color);
   letter-spacing: 4px;
+ 
 }
 .header .sitename span{
   color: rgb(140, 255, 0);
@@ -1350,6 +1351,7 @@ section,
   }
 }
 
+
 /* Make Case Studies filter pills align left & scroll smoothly on mobile like Funnel pills */
 @media (max-width: 768px) {
   .cs-section .filters {
@@ -1373,3 +1375,23 @@ section,
     white-space: nowrap !important;
   }
 }
+
+/* Subtle, accessible navigation motion */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { animation: pageSoftIn .28s ease-out both; }
+@keyframes pageSoftIn { from { opacity: .94; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { body { animation: none; } }
+
+
+/* Subtle, accessible navigation motion */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { animation: pageSoftIn .28s ease-out both; }
+@keyframes pageSoftIn { from { opacity: .94; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { body { animation: none; } }
+
+/* Keep anchor targets visible below the sticky header. */
+html { scroll-behavior: smooth; }
+main section[id], body section[id], #portfolio { scroll-margin-top: 96px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

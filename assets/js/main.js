@@ -226,6 +226,38 @@
     }
   });
 
+  // Smoothly scroll to in-page destinations (including buttons and navigation links).
+  document.querySelectorAll('a[href*="#"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const url = new URL(link.href, window.location.href);
+      if (url.pathname !== window.location.pathname || !url.hash) return;
+      const target = document.querySelector(decodeURIComponent(url.hash));
+      if (!target) return;
+      event.preventDefault();
+      const header = document.querySelector('#header');
+      const offset = header ? header.offsetHeight + 12 : 12;
+      const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.history.pushState(null, '', url.hash);
+      window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+
+  // Smoothly scroll to in-page destinations (including buttons and navigation links).
+  document.querySelectorAll('a[href*="#"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const url = new URL(link.href, window.location.href);
+      if (url.pathname !== window.location.pathname || !url.hash) return;
+      const target = document.querySelector(decodeURIComponent(url.hash));
+      if (!target) return;
+      event.preventDefault();
+      const header = document.querySelector('#header');
+      const offset = header ? header.offsetHeight + 12 : 12;
+      const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.history.pushState(null, '', url.hash);
+      window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+
   /**
    * Navmenu Scrollspy
    */
